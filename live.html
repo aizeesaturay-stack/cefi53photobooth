@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live View - Photobooth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific override for live view to center things nicely */
+        #statusMessage {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <h2 id="progressText">Get Ready!</h2>
+        <div id="statusMessage">Photo 0 of 0</div>
+
+        <div class="camera-container">
+            <video id="webcam" autoplay playsinline muted></video>
+            <div id="countdown" class="countdown-overlay">5</div>
+        </div>
+
+        <div class="controls">
+            <button id="captureBtn" class="btn">Take Photo</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Photo - Photobooth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <main>
+        <h2>Your Photo is Ready!</h2>
+
+        <div class="preview-container">
+            <!-- Canvas where we merge the frame and photos -->
+            <canvas id="finalCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <button onclick="window.print()" class="btn">Print</button>
+            <button onclick="showQRCode()" class="btn btn-secondary">QR Code</button>
+            <a href="index.html" class="btn btn-secondary">Retake</a>
+        </div>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <h3>Download Your Photo</h3>
+            <p>Scan the code below to save your photo.</p>
+            <!-- Placeholder QR Code -->
+            <div id="qrContainer"
+                style="width: 200px; height: 200px; background: #eee; margin: 1rem auto; display: flex; align-items: center; justify-content: center; color: #333;">
+                [QR CODE PLACEHOLDER]
+            </div>
+            <button class="close-modal" onclick="closeQRCode()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

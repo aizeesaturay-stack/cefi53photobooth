@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Layout - Photobooth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+        <h2>Select Your Layout</h2>
+        <p>Choose a frame style for your photos</p>
+
+        <div class="selection-grid" id="frameGrid">
+            <!-- Options will be populated or hardcoded here. Hardcoding for clarity based on requirements. -->
+
+            <div class="frame-option" onclick="selectFrame('1FRAME.png', 1)">
+                <img src="1FRAME.png" alt="1-Cut Frame">
+                <h3>1-Cut</h3>
+            </div>
+
+            <div class="frame-option" onclick="selectFrame('3FRAME.png', 3)">
+                <img src="3FRAME.png" alt="3-Cut Frame">
+                <h3>3-Cut</h3>
+            </div>
+
+            <div class="frame-option" onclick="selectFrame('4FRAME.png', 4)">
+                <img src="4FRAME.png" alt="4-Cut Frame">
+                <h3>4-Cut</h3>
+            </div>
+
+            <div class="frame-option" onclick="selectFrame('6FRAME.png', 6)">
+                <img src="6FRAME.png" alt="6-Cut Frame">
+                <h3>6-Cut</h3>
+            </div>
+
+            <div class="frame-option" onclick="selectFrame('newspaper_template.png', 3)">
+                <!-- Assuming Newspaper is 1 photo for now, unless it has multiple slots -->
+                <img src="newspaper_template.png" alt="Newspaper Style">
+                <h3>Newspaper</h3>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        function selectFrame(frameImage, photoCount) {
+            // Save selection to localStorage
+            localStorage.setItem('selectedFrame', frameImage);
+            localStorage.setItem('photoCount', photoCount);
+            // Navigate to live view
+            window.location.href = 'live.html';
+        }
+    </script>
+</body>
+
+</html>
